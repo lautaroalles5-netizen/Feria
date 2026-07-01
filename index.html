@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trivia Mundial 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1 class="main-title">🏆 Trivia Mundial 2026 ⚽</h1>
+        
+        <!-- Pantalla de Bienvenida -->
+        <div id="screen-welcome" class="card fade-in">
+            <h2>¡Te damos la bienvenida!</h2>
+            <div class="input-group">
+                <label for="player-name">¿Cómo te llamás?</label>
+                <input type="text" id="player-name" placeholder="Escribí tu nombre acá..." autocomplete="off">
+            </div>
+            
+            <h3 style="margin-top: 30px; color: #5a738e;">Elegí tu nivel para empezar:</h3>
+            <div class="btn-group">
+                <button class="btn btn-easy" onclick="validateAndStart('facil')">Fácil (Hasta 100 pts)</button>
+                <button class="btn btn-normal" onclick="validateAndStart('normal')">Normal (Hasta 200 pts)</button>
+                <button class="btn btn-hard" onclick="validateAndStart('dificil')">Difícil (Hasta 300 pts)</button>
+            </div>
+        </div>
+
+        <!-- Pantalla del Juego -->
+        <div id="screen-game" class="card hidden">
+            <div class="game-header">
+                <span id="info-player">👤 Jugador: -</span>
+                <span id="info-level" class="badge">Nivel: -</span>
+            </div>
+            <div class="game-header" style="margin-top: 10px;">
+                <span id="info-score">📋 Pregunta: 0/10</span>
+                <span id="info-points" class="points-highlight">⭐ Puntos: 0</span>
+            </div>
+            <div class="divider"></div>
+            
+            <div id="quiz-dynamic-content">
+                <h3 id="question-text">Aquí va la pregunta</h3>
+                <div id="options-container" class="options-grid"></div>
+            </div>
+        </div>
+
+        <!-- Pantalla de Resultados -->
+        <div id="screen-result" class="card hidden">
+            <h2>🎉 ¡Trivia Terminada! 🎉</h2>
+            <div id="result-text"></div>
+            <button class="btn btn-primary" onclick="resetGame()" style="margin-top: 20px;">Volver a Jugar</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

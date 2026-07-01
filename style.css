@@ -1,0 +1,181 @@
+:root {
+    --bg-gradient-start: #e0f2fe; /* Azul cielo pastel muy claro */
+    --bg-gradient-end: #fce7f3;   /* Rosa pastel muy claro */
+    --card-bg: #ffffff;           /* Blanco puro para las tarjetas */
+    --text-main: #2c3e50;         /* Gris oscuro/azul para texto legible */
+    
+    /* El Color de Alto Contraste */
+    --accent-contrast: #7c3aed;   /* Púrpura/Violeta vibrante para que resalte todo */
+    
+    /* Paleta Pastel Principal */
+    --pastel-blue: #a5f3fc;       /* Azul pastel llamativo */
+    --pastel-blue-dark: #0284c7;  /* Azul para textos destacados */
+    --pastel-pink: #fbcfe8;       /* Rosa pastel llamativo */
+    --pastel-pink-dark: #db2777;  /* Rosa intenso */
+    
+    /* Feedback Pastel */
+    --pastel-green: #bbf7d0;      /* Verde pastel acierto */
+    --pastel-red: #fecaca;        /* Rojo/Coral pastel fallo */
+    
+    /* Dificultades */
+    --easy-color: #86efac;
+    --normal-color: #93c5fd;
+    --hard-color: #fca5a5;
+}
+
+body {
+    font-family: 'Quicksand', 'Segoe UI', sans-serif;
+    /* Efecto acuarela difuminada usando gradientes radiales superpuestos */
+    background-color: #f8fafc;
+    background-image: 
+        radial-gradient(at 10% 20%, rgba(165, 243, 252, 0.4) 0px, transparent 50%),
+        radial-gradient(at 90% 10%, rgba(252, 231, 243, 0.6) 0px, transparent 50%),
+        radial-gradient(at 50% 80%, rgba(251, 207, 232, 0.5) 0px, transparent 50%),
+        radial-gradient(at 80% 90%, rgba(224, 242, 254, 0.5) 0px, transparent 50%),
+        radial-gradient(at 20% 80%, rgba(243, 232, 255, 0.4) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.container { 
+    width: 100%; 
+    max-width: 550px; 
+    padding: 20px; 
+    box-sizing: border-box; 
+}
+
+.main-title {
+    color: var(--accent-contrast); /* Uso del color contraste */
+    text-shadow: 2px 2px 0px #ffffff, 4px 4px 10px rgba(124, 58, 237, 0.2);
+    font-size: 32px;
+    margin-bottom: 25px;
+}
+
+.card { 
+    background-color: var(--card-bg); 
+    padding: 35px 25px; 
+    border-radius: 24px; 
+    box-shadow: 0 15px 35px rgba(124, 58, 237, 0.15); /* Sombra con tono contrastante */
+    border: 3px solid #ffffff;
+}
+
+.hidden { display: none !important; }
+
+/* Animación de desvanecimiento suave */
+.fade-in {
+    animation: softFade 0.4s ease-out forwards;
+}
+
+@keyframes softFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Botones Principales de Niveles */
+.btn { 
+    padding: 15px; 
+    border: none; 
+    border-radius: 16px; 
+    font-weight: bold; 
+    font-size: 16px;
+    cursor: pointer; 
+    color: #2c3e50; 
+    width: 100%; 
+    margin-bottom: 12px; 
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: all 0.3s ease; 
+}
+.btn:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1); 
+    filter: brightness(1.02);
+}
+
+.btn-easy { background-color: var(--easy-color); }
+.btn-normal { background-color: var(--normal-color); }
+.btn-hard { background-color: var(--hard-color); }
+
+/* Botón principal final con alto contraste */
+.btn-primary { 
+    background-color: var(--accent-contrast); 
+    color: #ffffff; 
+    box-shadow: 0 4px 15px rgba(124, 58, 237, 0.4);
+}
+.btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(124, 58, 237, 0.6);
+}
+
+/* Header del juego */
+.game-header { display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 600; }
+.badge { background-color: #f1f5f9; padding: 4px 12px; border-radius: 20px; color: #64748b; }
+.points-highlight { color: var(--accent-contrast); font-weight: bold; }
+.divider { border: 0; height: 2px; background: linear-gradient(to right, var(--pastel-blue), var(--accent-contrast), var(--pastel-pink)); margin: 15px 0; }
+
+#question-text { font-size: 20px; color: #1e293b; margin-bottom: 20px; line-height: 1.4; }
+.options-grid { display: flex; flex-direction: column; gap: 12px; }
+
+/* Botones de Respuestas */
+.option-btn { 
+    background-color: #f8fafc; 
+    border: 2px solid #e2e8f0; 
+    padding: 16px 20px; 
+    border-radius: 16px; 
+    color: var(--text-main); 
+    width: 100%; 
+    cursor: pointer; 
+    text-align: left; 
+    font-size: 16px;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.2s ease, box-shadow 0.2s ease; 
+}
+.option-btn:hover { 
+    transform: translateX(4px); 
+    background-color: #f5f3ff; 
+    border-color: var(--pastel-blue); 
+    box-shadow: 0 4px 8px rgba(165, 243, 252, 0.4);
+}
+
+/* Respuestas Correctas / Incorrectas */
+.option-btn.correct { 
+    background-color: var(--pastel-green) !important; 
+    border-color: #86efac !important; 
+    color: #14532d !important; 
+    font-weight: bold; 
+}
+.option-btn.wrong { 
+    background-color: var(--pastel-red) !important; 
+    border-color: #fca5a5 !important; 
+    color: #7f1d1d !important;
+}
+
+.no-click { pointer-events: none; }
+
+/* Entrada de nombre */
+.input-group label { display: block; margin-bottom: 8px; font-weight: bold; color: #475569; }
+input { 
+    width: 90%; 
+    padding: 14px; 
+    border-radius: 14px; 
+    background: #f8fafc; 
+    color: var(--text-main); 
+    border: 2px solid #cbd5e1; 
+    font-size: 16px; 
+    text-align: center; 
+    outline: none;
+    transition: all 0.3s;
+}
+input:focus { 
+    border-color: var(--accent-contrast); 
+    background: #ffffff; 
+    box-shadow: 0 0 10px rgba(124, 58, 237, 0.15); 
+}
+
+/* Pantalla final */
+#result-text { font-size: 18px; line-height: 1.6; color: #334155; margin: 20px 0; }
+.score-big { font-size: 28px; color: var(--accent-contrast); font-weight: bold; display: block; margin-top: 10px; }
